@@ -160,7 +160,6 @@ private:
         ComPtr<ID3D12CommandAllocator> allocator;
         std::array<ComPtr<ID3D12GraphicsCommandList>, kFrameCommandListCount> commandLists = {};
         uint32_t nextCommandListIndex = 0;
-        uint64_t completionFenceValue = 0;
     };
 
     struct ImmediateContext {

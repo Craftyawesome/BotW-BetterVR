@@ -99,17 +99,12 @@ void RND_D3D12::StartFrame() {
     m_currentFrameContextIndex = (m_currentFrameContextIndex + 1) % kFrameContextCount;
 
     FrameContext& frameContext = GetCurrentFrameContext();
-    if (frameContext.completionFenceValue != 0) {
-        WaitForQueueFence(frameContext.completionFenceValue);
-        frameContext.completionFenceValue = 0;
-    }
-
     checkHResult(frameContext.allocator->Reset(), "Failed to reset frame command allocator!");
     frameContext.nextCommandListIndex = 0;
 }
 
 void RND_D3D12::EndFrame() {
-    GetCurrentFrameContext().completionFenceValue = SignalQueueFence();
+    WaitForQueueFence(SignalQueueFence());
 }
 
 RND_D3D12::FrameContext& RND_D3D12::GetCurrentFrameContext() {
