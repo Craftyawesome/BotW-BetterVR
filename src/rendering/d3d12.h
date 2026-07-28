@@ -153,7 +153,7 @@ public:
     };
 
 private:
-    static constexpr uint32_t kFrameContextCount = 3;
+    static constexpr uint32_t kFrameContextCount = 1;
     static constexpr uint32_t kFrameCommandListCount = 4;
 
     struct FrameContext {
