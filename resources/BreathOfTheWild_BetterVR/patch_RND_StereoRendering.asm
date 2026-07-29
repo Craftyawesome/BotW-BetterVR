@@ -194,10 +194,6 @@ mtctr r0
 mr r3, r30
 bctrl ; sead__GameFrameworkCafe__procDraw
 
-; this is a replacement for a GX2DrawDone that prevents command buffers from being corrupted
-bl storeLastSubmittedTimeStamp
-bl waitForLastSubmittedTimeStamp
-;bl import.gx2.GX2DrawDone
 
 ; note: doesn't seem to be necessary
 stallDuringLoadingScreens_one:
@@ -267,6 +263,12 @@ lwz r12, 0x10C(r12)
 mtctr r12
 mr r3, r30
 bctrl ; sead__GameFrameworkCafe__presentAndDrawDone
+
+; this is a replacement for a GX2DrawDone that prevents command buffers from being corrupted
+bl storeLastSubmittedTimeStamp
+bl waitForLastSubmittedTimeStamp
+;bl import.gx2.GX2DrawDone
+
 
 loc_31FA944:
 lwz r0, 0x4C(r30)
