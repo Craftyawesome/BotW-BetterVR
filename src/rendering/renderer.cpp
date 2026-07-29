@@ -289,12 +289,12 @@ void RND_Renderer::EndFrame() {
             m_fatalSlotInvalidations);
     }
 
+    VRManager::instance().D3D12->EndFrame();
+
     XrResult xrResult = xrEndFrame(m_session, &frameEndInfo);
     if (XR_FAILED(xrResult)) {
         Log::print<ERROR>("xrEndFrame #{} FAILED with result {}", s_endFrameCount, (int)xrResult);
     }
-
-    VRManager::instance().D3D12->EndFrame();
 }
 
 void RND_Renderer::LatchFrameCameraReference(long frameIdx) {
